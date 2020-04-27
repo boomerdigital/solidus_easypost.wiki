@@ -27,3 +27,15 @@ Spree::Easypost::Config.api_enabled = true # default
 Spree::Easypost::Config.address_verification_enabled = false # default
 Spree::Easypost::Config.verify_strict_enabled = false # default
 ```
+
+## Setup
+
+1. Set up your Stock Location with a valid address
+2. Make sure all variants have their weight set. Weight is in ounces. Weight cannot be 0.
+3. To generate shipping method options, attempt checkout with an address from each country you ship to.
+4. You will receive an error "We are unable to calculate shipping rates for the selected items." Go to the admin panel for shipping methods. There will be new shipping methods available.
+5. To make a shipping method available to users, edit the shipping method and apply "Available to Users". Now you can complete checkout.
+
+In the admin panel, when a shipment is ready, click ship and the shipping label will be generated in Easypost.
+
+## Available Features
