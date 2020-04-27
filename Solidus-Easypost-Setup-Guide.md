@@ -55,3 +55,14 @@ Spree::Easypost::Config.verify_strict_enabled = false # default
 ```
 
 ### Digital Products
+We have added the ability to handle digital products, or non-shippable products.
+
+1. Create a stock location only for digital products: Check `is digital` to true.
+2. Shipping Category “Digital Products” or whatever you would like
+3. Shipping Method for digital products:
+    * Set stock location to the is digital enabled stock location
+    * Set the shipping category to digital products
+    * Set flat rate of 0
+4. Assign shipping category to products that are digital products
+5. Adjust stock on digital products to only have backorderable checked on the digital product stock location. 0 on hand for all.
+6. Adjust stock on all non digital products to have backorderable set to false.
