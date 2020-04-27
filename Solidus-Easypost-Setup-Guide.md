@@ -39,3 +39,19 @@ Spree::Easypost::Config.verify_strict_enabled = false # default
 In the admin panel, when a shipment is ready, click ship and the shipping label will be generated in Easypost.
 
 ## Available Features
+
+### Address Verification
+To enable address verification, set the configuration preference address_verification_enabled to true. The default is false.
+Place this in the file `config/initializers/easy_post.rb`:
+```ruby
+Spree::Easypost::Config.address_verification_enabled = true
+```
+
+Before transitioning to delivery, the address will be verified through Easypost. If the address is invalid, checkout will be refused and an error message will flash with Easypost's API error response message.
+
+The verify strict option is available in the configuration, but if an address is invalid, it raise an exception.
+```ruby
+Spree::Easypost::Config.verify_strict_enabled = false # default
+```
+
+### Digital Products
